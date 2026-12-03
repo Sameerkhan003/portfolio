@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sameer Khan — Computer Science Engineering student interested in Artificial Intelligence and Machine Learning.">
+  <title>Sameer Khan | AI & Machine Learning Portfolio</title>
+  <style>
+    :root {
+      --bg: #07111c;
+      --panel: #0d1b29;
+      --panel2: #102335;
+      --text: #edf5f8;
+      --muted: #a8bac5;
+      --accent: #42d6c5;
+      --accent2: #8ce8dc;
+      --line: rgba(180,220,225,.14);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(circle at 80% 0%, #123348 0, transparent 32%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(7,17,28,.82); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .04em; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 26px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .menu { display:none; border:1px solid var(--line); color:var(--text); background:var(--panel); border-radius:10px; padding:8px 12px; }
+    .hero { min-height: 620px; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 50px; padding: 88px 0 76px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-weight: 700; font-size: .78rem; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:12px 21px; font-weight:700; border:1px solid var(--accent); transition:.2s; }
+    .primary { background:var(--accent); color:#06201f; }
+    .primary:hover { background:var(--accent2); transform:translateY(-2px); }
+    .secondary { color:var(--text); }
+    .secondary:hover { background:rgba(66,214,197,.1); transform:translateY(-2px); }
+    .hero-card { background:linear-gradient(145deg, rgba(66,214,197,.15), rgba(16,35,53,.92)); border:1px solid var(--line); border-radius:28px; padding:32px; box-shadow:0 24px 70px rgba(0,0,0,.22); }
+    .monogram { width:116px; height:116px; display:grid; place-items:center; border-radius:28px; background:var(--accent); color:#06201f; font-size:2.4rem; font-weight:900; margin-bottom:28px; }
+    .hero-card h2 { margin:0 0 6px; font-size:1.35rem; }
+    .hero-card p { margin:0; font-size:.95rem; }
+    .quickfacts { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
+    .fact { padding:13px; background:rgba(5,17,28,.42); border:1px solid var(--line); border-radius:14px; }
+    .fact strong { display:block; color:var(--accent); font-size:1.15rem; }
+    .fact small { color:var(--muted); }
+    section { padding:78px 0; border-top:1px solid var(--line); }
+    .section-head { margin-bottom:32px; }
+    .section-head h2 { margin:7px 0 0; font-size:clamp(2rem,4vw,3rem); letter-spacing:-.04em; }
+    .section-head p { color:var(--muted); max-width:680px; margin:8px 0 0; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:24px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:26px; }
+    .panel p { color:var(--muted); margin-top:0; }
+    .taglist { display:flex; flex-wrap:wrap; gap:10px; }
+    .tag { background:rgba(66,214,197,.09); color:var(--accent2); border:1px solid rgba(66,214,197,.2); border-radius:999px; padding:7px 12px; font-size:.88rem; }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .skill-card h3 { margin:0 0 14px; }
+    .skill-card p { color:var(--muted); margin:0; }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project { display:flex; flex-direction:column; min-height:260px; }
+    .project .number { color:var(--accent); font-weight:800; letter-spacing:.1em; font-size:.8rem; }
+    .project h3 { font-size:1.35rem; margin:10px 0; }
+    .project p { color:var(--muted); margin:0 0 18px; }
+    .project .taglist { margin-top:auto; }
+    .timeline { display:grid; gap:16px; }
+    .timeline-item { display:grid; grid-template-columns:180px 1fr; gap:24px; }
+    .timeline-date { color:var(--accent); font-weight:700; }
+    .timeline-item h3 { margin:0 0 5px; }
+    .timeline-item p { margin:0; color:var(--muted); }
+    .contact-box { display:flex; align-items:center; justify-content:space-between; gap:24px; background:linear-gradient(120deg, rgba(66,214,197,.13), rgba(16,35,53,.8)); }
+    .contact-box p { max-width:650px; }
+    footer { padding:28px 0; color:var(--muted); font-size:.9rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; min-height:auto; padding:70px 0; }
+      .hero-card { max-width:520px; }
+      .about-grid,.skills-grid { grid-template-columns:1fr 1fr; }
+      .navlinks { display:none; position:absolute; top:72px; left:0; right:0; padding:20px; flex-direction:column; background:#091724; border-bottom:1px solid var(--line); }
+      .navlinks.open { display:flex; }
+      .menu { display:block; }
+    }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 28px, var(--max)); }
+      .about-grid,.skills-grid,.project-grid { grid-template-columns:1fr; }
+      .timeline-item { grid-template-columns:1fr; gap:4px; }
+      .contact-box { align-items:flex-start; flex-direction:column; }
+      section { padding:60px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">SAMEER<span>.</span></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">AI & Machine Learning Portfolio</div>
+      <h1>Hi, I'm<br><span>Sameer Khan.</span></h1>
+      <p>I'm a Computer Science Engineering student building my skills in Python, Machine Learning and Data Analysis. I'm interested in creating practical, data-driven solutions and learning through real-world projects.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore my projects</a>
+        <a class="btn secondary" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="monogram">SK</div>
+      <h2>Aspiring AI & ML Engineer</h2>
+      <p>B.Tech Computer Science Engineering · 7th Semester</p>
+      <div class="quickfacts">
+        <div class="fact"><strong>Python</strong><small>Programming</small></div>
+        <div class="fact"><strong>ML</strong><small>Regression & classification</small></div>
+        <div class="fact"><strong>Mohali</strong><small>Punjab, India</small></div>
+        <div class="fact"><strong>2026</strong><small>Portfolio</small></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">A little about me</div><h2>Curious by nature.<br>Focused on learning.</h2></div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>I'm pursuing a B.Tech in Computer Science Engineering at Swami Vivekanand Institute of Engineering & Technology. Alongside my degree, I'm undertaking AI & ML training at CBITSS, Chandigarh.</p>
+          <p>I'm currently developing my skills in Python, data handling and machine learning. My goal is to gain industry experience, strengthen my project work and contribute to useful AI/ML applications.</p>
+        </div>
+        <div class="panel">
+          <h3>Areas I'm exploring</h3>
+          <div class="taglist"><span class="tag">Artificial Intelligence</span><span class="tag">Machine Learning</span><span class="tag">Data Analysis</span><span class="tag">Predictive Modelling</span><span class="tag">Python</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">What I work with</div><h2>Technical skills</h2><p>Skills and tools currently listed in my resume.</p></div>
+      <div class="skills-grid">
+        <div class="panel skill-card"><h3>Programming</h3><p>Python</p></div>
+        <div class="panel skill-card"><h3>Libraries</h3><p>NumPy · Pandas</p></div>
+        <div class="panel skill-card"><h3>Machine Learning</h3><p>Regression · Classification</p></div>
+        <div class="panel skill-card"><h3>Data Analysis</h3><p>Data cleaning · Data visualization</p></div>
+        <div class="panel skill-card"><h3>Tools</h3><p>VS Code · Jupyter Notebook</p></div>
+        <div class="panel skill-card"><h3>Framework</h3><p>Scikit-learn</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Selected work</div><h2>Projects</h2><p>Two machine-learning projects from my current learning journey. Add repository links and evaluation results when available.</p></div>
+      <div class="project-grid">
+        <article class="panel project">
+          <div class="number">PROJECT 01</div>
+          <h3>House Price Prediction</h3>
+          <p>Developed a machine-learning project to predict house prices using Python, Pandas, NumPy and Scikit-learn. Applied data preprocessing and regression techniques.</p>
+          <div class="taglist"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Regression</span></div>
+        </article>
+        <article class="panel project">
+          <div class="number">PROJECT 02</div>
+          <h3>Student Performance Prediction</h3>
+          <p>Developed a machine-learning project to predict student performance using Python, Pandas, NumPy and Scikit-learn. Applied data preprocessing and regression techniques.</p>
+          <div class="taglist"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Data preprocessing</span><span class="tag">Regression</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Learning journey</div><h2>Education & training</h2></div>
+      <div class="panel timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Currently pursuing</div>
+          <div><h3>Bachelor of Technology — Computer Science Engineering</h3><p>Swami Vivekanand Institute of Engineering & Technology · 7th Semester</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Currently learning</div>
+          <div><h3>AI & Machine Learning Training</h3><p>CBITSS, Chandigarh</p></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Certificate</div>
+          <div><h3>Artificial Intelligence & Machine Learning</h3><p>CBITSS, Chandigarh</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="panel contact-box">
+        <div><div class="eyebrow">Let's connect</div><h2>Open to learning and opportunities.</h2><p>I'm interested in AI/ML internships, collaborative projects and opportunities to grow as a developer.</p><p><strong>Location:</strong> Mohali, Punjab, India<br><strong>Phone:</strong> +91 9317286412<br><strong>Email:</strong> sameer421231@gmail.com.com</p></div>
+        <a class="btn primary" href="mailto:sameer421231@gmail.com">Email me</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="year"></span> Sameer Khan</span><span>Designed with a focus on clarity, learning and growth.</span></div></footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navlinks.classList.remove('open')));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
